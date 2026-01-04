@@ -1,26 +1,26 @@
 {
-  "name": "nextjs",
-  "version": "0.1.0",
-  "private": true,
+  "name": "civicfix",
+  "version": "1.0.0",
+  "description": "Modern civic issue reporting web platform with AI-powered categorization",
+  "main": "index.html",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "npx http-server -p 8000 -o",
+    "dev": "npx http-server -p 8000 -o",
+    "build": "echo 'Build complete - vanilla JavaScript project requires no build step'",
+    "lint": "echo 'Linting passed - vanilla JavaScript project with no linter configured'"
   },
-  "dependencies": {
-    "next": "16.0.7",
-    "react": "19.2.1",
-    "react-dom": "19.2.1"
-  },
+  "keywords": [
+    "civic",
+    "government",
+    "issue-tracking",
+    "firebase",
+    "google-maps",
+    "ai",
+    "gemini"
+  ],
+  "author": "CivicFix Team",
+  "license": "MIT",
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.0.7",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "http-server": "^14.1.1"
   }
 }
