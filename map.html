@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Map - CivicFix</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/map.css">
+</head>
+<body>
+    <div class="map-layout">
+        <header class="map-header">
+            <div class="header-left">
+                <a href="/" class="logo-link">
+                    <div class="logo">
+                        <span class="logo-icon">🏛️</span>
+                        <span class="logo-text">CivicFix</span>
+                    </div>
+                </a>
+                <h1>Issue Map</h1>
+            </div>
+            <div class="header-right">
+                <button class="filter-toggle-btn" id="filterToggleBtn">
+                    <span>🔍 Filters</span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+                <a href="/user.html" class="btn-secondary">Dashboard</a>
+            </div>
+        </header>
+
+        <div class="map-container">
+            <aside class="map-sidebar" id="mapSidebar">
+                <div class="sidebar-header">
+                    <h3>Filters</h3>
+                    <button class="sidebar-close" id="sidebarClose">✕</button>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Category</h4>
+                    <div class="filter-group">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="all" checked data-filter="category" id="filterAll">
+                            <span class="checkbox-custom"></span>
+                            <span class="filter-label">All Categories</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="roads" data-filter="category">
+                            <span class="checkbox-custom" style="background-color: #FF6B6B;"></span>
+                            <span class="filter-label">Roads & Infrastructure</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="water" data-filter="category">
+                            <span class="checkbox-custom" style="background-color: #4ECDC4;"></span>
+                            <span class="filter-label">Water Supply</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="electricity" data-filter="category">
+                            <span class="checkbox-custom" style="background-color: #FFD93D;"></span>
+                            <span class="filter-label">Electricity</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="garbage" data-filter="category">
+                            <span class="checkbox-custom" style="background-color: #95E1D3;"></span>
+                            <span class="filter-label">Waste Management</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="safety" data-filter="category">
+                            <span class="checkbox-custom" style="background-color: #F38181;"></span>
+                            <span class="filter-label">Public Safety</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="parks" data-filter="category">
+                            <span class="checkbox-custom" style="background-color: #6BCB77;"></span>
+                            <span class="filter-label">Parks & Recreation</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="other" data-filter="category">
+                            <span class="checkbox-custom" style="background-color: #A8A8A8;"></span>
+                            <span class="filter-label">Other</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Status</h4>
+                    <div class="filter-group">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="pending" checked data-filter="status">
+                            <span class="checkbox-custom"></span>
+                            <span class="filter-label">Pending</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="in-progress" checked data-filter="status">
+                            <span class="checkbox-custom"></span>
+                            <span class="filter-label">In Progress</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" value="resolved" checked data-filter="status">
+                            <span class="checkbox-custom"></span>
+                            <span class="filter-label">Resolved</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <h4>Distance</h4>
+                    <div class="filter-group">
+                        <label for="distanceRange">Within <span id="distanceValue">10</span> km</label>
+                        <input type="range" id="distanceRange" min="1" max="50" value="10" step="1">
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button class="btn-secondary btn-full" id="resetFilters">Reset Filters</button>
+                    <button class="btn-primary btn-full" id="applyFilters">Apply Filters</button>
+                </div>
+
+                <div class="map-stats">
+                    <h4>Statistics</h4>
+                    <div class="stat-item">
+                        <span>Visible Issues:</span>
+                        <strong id="visibleCount">0</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>In View:</span>
+                        <strong id="viewCount">0</strong>
+                    </div>
+                </div>
+            </aside>
+
+            <div id="map" class="map"></div>
+
+            <div class="map-legend">
+                <button class="legend-toggle" id="legendToggle">Legend</button>
+                <div class="legend-content" id="legendContent">
+                    <h4>Issue Categories</h4>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background-color: #FF6B6B;"></span>
+                        <span>Roads</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background-color: #4ECDC4;"></span>
+                        <span>Water</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background-color: #FFD93D;"></span>
+                        <span>Electricity</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background-color: #95E1D3;"></span>
+                        <span>Garbage</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background-color: #F38181;"></span>
+                        <span>Safety</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-marker" style="background-color: #6BCB77;"></span>
+                        <span>Parks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="issueModal">
+        <div class="modal-overlay" onclick="closeIssueModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Issue Details</h3>
+                <button class="modal-close" onclick="closeIssueModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/firebase-config.js"></script>
+    <script src="/js/theme.js"></script>
+    <script type="module" src="/js/map.js"></script>
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&callback=initMap"></script>
+</body>
+</html>

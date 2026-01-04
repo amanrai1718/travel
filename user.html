@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CivicFix</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🏛️</span>
+                    <span class="logo-text">CivicFix</span>
+                </div>
+                <button class="sidebar-close" id="sidebarClose">✕</button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+                <a href="#report" class="nav-item">
+                    <span class="nav-icon">➕</span>
+                    <span class="nav-text">Report Issue</span>
+                </a>
+                <a href="#my-reports" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">My Reports</span>
+                </a>
+                <a href="/map.html" class="nav-item">
+                    <span class="nav-icon">🗺️</span>
+                    <span class="nav-text">Map View</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <div class="user-name">Loading...</div>
+                        <div class="user-email"></div>
+                    </div>
+                </div>
+                <button class="btn-secondary btn-full" id="logoutBtn">Sign Out</button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+            </header>
+
+            <div class="content-area">
+                <section id="dashboardSection" class="content-section">
+                    <div class="welcome-card">
+                        <h2>Welcome back, <span id="welcomeName">User</span>! 👋</h2>
+                        <p>Here's an overview of your civic engagement activity.</p>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">📝</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="totalReports">0</div>
+                                <div class="stat-label">Total Reports</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⏳</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="pendingReports">0</div>
+                                <div class="stat-label">Pending</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">🔄</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="progressReports">0</div>
+                                <div class="stat-label">In Progress</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="resolvedReports">0</div>
+                                <div class="stat-label">Resolved</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-action-card">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="showSection('report')">
+                                <span class="action-icon">➕</span>
+                                <span>Report New Issue</span>
+                            </button>
+                            <button class="action-btn" onclick="showSection('my-reports')">
+                                <span class="action-icon">📋</span>
+                                <span>View My Reports</span>
+                            </button>
+                            <a href="/map.html" class="action-btn">
+                                <span class="action-icon">🗺️</span>
+                                <span>Explore Map</span>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="reportSection" class="content-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>Report a Civic Issue</h2>
+                        <p>Provide details about the issue you've encountered. Our AI will help categorize it.</p>
+                    </div>
+
+                    <form id="reportForm" class="report-form">
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="issueTitle">Issue Title *</label>
+                                <input type="text" id="issueTitle" required placeholder="Brief description (e.g., Broken street light on Main St)">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="issueDescription">Description *</label>
+                                <textarea id="issueDescription" required rows="4" placeholder="Provide detailed information about the issue..."></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="issueCategory">Category</label>
+                                <select id="issueCategory">
+                                    <option value="">AI will auto-detect</option>
+                                    <option value="roads">Roads & Infrastructure</option>
+                                    <option value="water">Water Supply</option>
+                                    <option value="electricity">Electricity</option>
+                                    <option value="garbage">Waste Management</option>
+                                    <option value="safety">Public Safety</option>
+                                    <option value="parks">Parks & Recreation</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="issuePriority">Priority</label>
+                                <select id="issuePriority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="critical">Critical</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="issuePhoto">Photo Evidence</label>
+                                <div class="file-upload">
+                                    <input type="file" id="issuePhoto" accept="image/*" capture="environment">
+                                    <label for="issuePhoto" class="file-upload-label">
+                                        <span class="upload-icon">📸</span>
+                                        <span class="upload-text">Click to upload or take photo</span>
+                                    </label>
+                                    <div id="imagePreview" class="image-preview"></div>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>Location *</label>
+                                <div class="location-input">
+                                    <button type="button" class="btn-secondary" id="getLocationBtn">
+                                        <span>📍 Use Current Location</span>
+                                    </button>
+                                    <input type="text" id="locationDisplay" readonly placeholder="Location will appear here">
+                                </div>
+                                <input type="hidden" id="latitude">
+                                <input type="hidden" id="longitude">
+                            </div>
+
+                            <div class="form-group full-width ai-result" id="aiResult" style="display: none;">
+                                <div class="ai-badge">✨ AI Analysis</div>
+                                <div id="aiCategory" class="ai-category"></div>
+                                <div id="aiSummary" class="ai-summary"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="showSection('dashboard')">Cancel</button>
+                            <button type="submit" class="btn-primary" id="submitReportBtn">
+                                <span class="btn-text">Submit Report</span>
+                                <span class="btn-loader" style="display: none;">
+                                    <span class="spinner"></span>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section id="myReportsSection" class="content-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>My Reports</h2>
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all">All</button>
+                            <button class="filter-tab" data-filter="pending">Pending</button>
+                            <button class="filter-tab" data-filter="in-progress">In Progress</button>
+                            <button class="filter-tab" data-filter="resolved">Resolved</button>
+                        </div>
+                    </div>
+
+                    <div id="reportsContainer" class="reports-container">
+                        <div class="loading-state">
+                            <div class="spinner-large"></div>
+                            <p>Loading your reports...</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="reportModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Report Details</h3>
+                <button class="modal-close" onclick="closeReportModal()">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/js/firebase-config.js"></script>
+    <script src="/js/theme.js"></script>
+    <script type="module" src="/js/user-dashboard.js"></script>
+</body>
+</html>
